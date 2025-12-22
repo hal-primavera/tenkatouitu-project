@@ -1,0 +1,623 @@
+:root {
+    --c-kuro: #0a0a0a;
+    /* Pitch Black */
+    --c-kuro-light: #1a1a1a;
+    --c-aka: #9e0000;
+    /* Crimson */
+    --c-aka-light: #d60000;
+    --c-kin: #c5a059;
+    /* Gold */
+    --c-kin-faint: rgba(197, 160, 89, 0.1);
+    --c-shiro: #f0f0f0;
+    /* Off-white text */
+    --f-main: 'Shippori Mincho', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--c-kuro);
+    color: var(--c-shiro);
+    font-family: var(--f-main);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+.page-background-map {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180vw;
+    height: 180vh;
+    background-image: url('japan_map_bg.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+    filter: invert(1);
+}
+
+.hero,
+.section,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Sections */
+.section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--c-kuro-light);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--c-kin);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title span {
+    font-size: 1rem;
+    color: var(--c-aka);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.section-desc {
+    text-align: center;
+    margin-bottom: 4rem;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, var(--c-kuro-light) 0%, var(--c-kuro) 80%);
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g fill="%23c5a059" fill-opacity="0.03"><path d="M0 40L40 0H20L0 20M40 40V20L20 40"/></g></svg>');
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    text-align: center;
+    position: relative;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(158, 0, 0, 0.3);
+}
+
+.hero-overtitle {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--c-shiro);
+    letter-spacing: 0.2em;
+}
+
+.hero-subtitle {
+    font-size: 2.5rem;
+    color: var(--c-kin);
+}
+
+.hero-copy {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    font-weight: 500;
+}
+
+.samurai-image-placeholder {
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(45deg, var(--c-kuro), var(--c-kuro-light));
+    border: 2px solid var(--c-kin);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+}
+
+.placeholder-text {
+    color: var(--c-kin);
+    text-align: center;
+}
+
+.hero-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border: 2px solid var(--c-kin);
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+    display: block;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--c-kin);
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.scroll-indicator .line {
+    width: 1px;
+    height: 60px;
+    background: var(--c-kin);
+    margin-top: 10px;
+}
+
+/* Pillars grid */
+/* Strategy Reason */
+.strategy-reason {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #333;
+    border-left: 3px solid var(--c-aka);
+}
+
+.strategy-reason h3 {
+    color: var(--c-kin);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.strategy-reason p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.pillar-card {
+    background: var(--c-kuro-light);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.pillar-card:hover {
+    border-color: var(--c-aka);
+    transform: translateY(-5px);
+}
+
+.pillar-icon {
+    font-size: 3rem;
+    color: var(--c-aka);
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+/* Merits */
+.merits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.merit-card {
+    background: linear-gradient(135deg, var(--c-kuro-light) 0%, rgba(10, 10, 10, 0) 100%);
+    border-left: 4px solid var(--c-kin);
+    padding: 30px;
+}
+
+.merit-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--c-kin);
+    color: var(--c-kuro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Support */
+.support-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.support-item {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #333;
+}
+
+.support-head {
+    background: var(--c-aka);
+    color: white;
+    padding: 20px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-weight: bold;
+    letter-spacing: 0.2rem;
+    flex-shrink: 0;
+}
+
+.support-body {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
+
+/* Recruitment Map */
+.map-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.area-group {
+    margin-bottom: 10px;
+    border: 1px solid var(--c-kin);
+}
+
+.area-header {
+    background: var(--c-kuro-light);
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.area-header:hover {
+    background: #222;
+}
+
+.area-content {
+    display: none;
+    padding: 20px;
+    background: #000;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.area-content.active {
+    display: flex;
+}
+
+/* Area Leader Banner */
+.area-leader-banner {
+    background: linear-gradient(90deg, var(--c-kuro-light) 0%, #2a1111 50%, var(--c-kuro-light) 100%);
+    border: 1px solid var(--c-aka);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(158, 0, 0, 0.2);
+}
+
+.area-leader-banner:hover:not(.filled) {
+    background: linear-gradient(90deg, #222 0%, #4a1111 50%, #222 100%);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(158, 0, 0, 0.5);
+}
+
+.area-leader-banner.filled {
+    border-color: #444;
+    background: #1a1a1a;
+    cursor: default;
+    opacity: 0.7;
+}
+
+.leader-icon {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--c-aka);
+    border: 2px solid var(--c-aka);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--c-kuro);
+}
+
+.leader-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    flex-grow: 1;
+    margin-left: 20px;
+    color: var(--c-shiro);
+}
+
+.area-leader-banner .arrow {
+    color: var(--c-aka);
+    font-size: 1.5rem;
+}
+
+.area-leader-banner.filled .leader-text {
+    color: #888;
+}
+
+.area-leader-banner.filled .leader-icon {
+    border-color: #666;
+    color: #666;
+}
+
+/* Prefecture Grid */
+.pref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.pref-btn {
+    background: #111;
+    border: 1px solid #444;
+    color: var(--c-shiro);
+    padding: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.pref-btn:hover:not(:disabled) {
+    border-color: var(--c-aka);
+    color: var(--c-aka);
+}
+
+.pref-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #222;
+    border-color: #333;
+}
+
+.pref-btn.filled::after {
+    content: "城主決定";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    color: var(--c-aka);
+    border: 2px solid var(--c-aka);
+    padding: 2px 5px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Roles */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.role-card {
+    border: 1px dashed var(--c-kin);
+    padding: 20px;
+}
+
+.role-sub {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* FAQ */
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    background: var(--c-kuro-light);
+    color: var(--c-shiro);
+    border: none;
+    border-bottom: 1px solid #333;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-family: var(--f-main);
+}
+
+.faq-answer {
+    padding: 20px;
+    background: #111;
+    display: none;
+}
+
+.faq-answer.show {
+    display: block;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(to top, var(--c-kuro-light), var(--c-kuro));
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 4px solid var(--c-aka);
+}
+
+.footer-msg {
+    margin-bottom: 4rem;
+}
+
+.footer-msg h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--c-kin);
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    background-color: var(--c-kuro-light);
+    margin: 10vh auto;
+    padding: 40px;
+    border: 2px solid var(--c-kin);
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(197, 160, 89, 0.2);
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--c-aka);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--c-kin);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    border: 1px solid #444;
+    color: white;
+    font-family: var(--f-main);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--c-kin);
+    outline: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--c-aka);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: var(--f-main);
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--c-aka-light);
+    box-shadow: 0 0 20px rgba(214, 0, 0, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .support-item {
+        flex-direction: column;
+    }
+
+    .support-head {
+        writing-mode: horizontal-tb;
+        text-align: center;
+    }
+}
